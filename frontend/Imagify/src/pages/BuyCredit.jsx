@@ -1,7 +1,10 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { assets, plans } from '../assets/assets'
+import { AppContext } from '../context/Appcontext'
+
 
 function BuyCredit() {
+     const {user}=useContext(AppContext);
   return (
     <div>
       <div className='
@@ -22,7 +25,7 @@ function BuyCredit() {
                 w-auto px-6 py-2.5 items-center rounded-lg mt-6 
                 hover:scale-105 shadow-2xl cursor-pointer 
                 transition-all duration-700 text-center'>
-                  Buy Now
+                 {user ? 'Buy Now' : 'Get Started'} 
                </button>
 
               </div>
