@@ -1,10 +1,11 @@
 import React, { useContext, useEffect, useState } from "react";
 import { assets } from "../assets/assets";
 import { AppContext } from "../context/Appcontext";
+import { motion } from "framer-motion";
 
 function Login() {
   const [state, setState] = useState("signup");
-  const {showLogin,setShowLogin}=useContext(AppContext);
+  const {actions}=useContext(AppContext);
   useEffect(() => {
     document.body.style.overflow = "hidden";
     return () => {
@@ -14,6 +15,7 @@ function Login() {
 
   return (
     <div
+      
       className="absolute top-0 left-0 right-0 bottom-0 z-0
      backdrop-blur-sm bg-black/30 flex justify-center items-center "
     >
@@ -106,7 +108,7 @@ function Login() {
           </span>
         </h1>
         <img
-          onClick={()=>setShowLogin(false)}
+          onClick={()=>actions.setShowLogin(false)}
           src={assets.cross_icon}
           alt="close icon"
           className="w-3 h-3 absolute top-3 right-3 cursor-pointer

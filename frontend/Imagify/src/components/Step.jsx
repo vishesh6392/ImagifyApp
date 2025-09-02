@@ -1,9 +1,16 @@
 import React from 'react'
 import { stepsData } from '../assets/assets'
-
+import {motion} from 'framer-motion'
 function Step() {
   return (
-    <div className=' flex flex-col items-center my-32'>
+    <motion.div
+     initial={{opacity:0,y:100}}
+     transition={{duration:1}}
+      whileInView={{opacity:1,y:0}}
+      viewport={{once:true}}
+
+     
+     className=' flex flex-col items-center my-32'>
          <h1 className='text-black text-3xl font-bold mb'>How it works</h1>
             <p className='text-gray-600'>Follow these simple steps to create your AI-generated images:</p>
             <div className='space-y-4 w-full max-w-3xl text-sm mt-10  mb-2'>
@@ -19,7 +26,7 @@ function Step() {
                         </div>
                     </div>))}
              </div>       
-    </div>
+    </motion.div>
     )
 }
 

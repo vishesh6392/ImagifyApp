@@ -1,10 +1,16 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { assets, testimonialsData } from '../assets/assets'
+import {motion} from 'framer-motion'
 
 function Testimonials() {
+  
   return (
-    <div>
-        <h1 className='text-3xl text-black font-bold text-center mt-10`'>Customer Testimonials</h1>
+    <motion.div
+     initial={{opacity:0,y:100}}
+     transition={{duration:1}}
+      whileInView={{opacity:1,y:0}}
+      viewport={{once:true}}>
+        <h1 className='text-3xl text-black font-bold text-center mt-10'>Customer Testimonials</h1>
         <p className='text-md text-bold text-center mt-5'>What our users are saying</p>
         <div className='flex flex-wrap justify-center gap-10 mt-10 mb-20'>
             {testimonialsData.map((item,index)=>(
@@ -24,21 +30,9 @@ function Testimonials() {
                     <p className='text-center'>{item.text}</p>
                 </div>
             ))}
-            <div className='flex flex-col
-                  items-center p-10'>
-            <h1 className='text-5xl md:text-5xl lg:text-6xl sm:text-3xl text-black
-             font-bold text-center mt-10 mb-10'>See The Magic ,Try It Now</h1>
-             <button className='bg-black text-white font-semibold
-              w-auto px-12 py-2.5 items-center rounded-lg mt-6
-              hover:bg-white hover:text-black hover:scale-110 duration-700'>
-                Generate Image
-                <img src={assets.star_group} alt=''
-                 className='w-6 inline-block ml-2'/>
-                </button>
-            </div>
-          
+    
         </div>
-    </div>
+    </motion.div>
   )
 }
 

@@ -3,7 +3,7 @@ import {assets} from '../assets/assets'
 import { Link ,useNavigate} from 'react-router-dom'
 import { AppContext } from '../context/Appcontext'
 function NavBar() {
-    const {user,setShowLogin}=useContext(AppContext)
+    const { state,actions}=useContext(AppContext)
     const navigate=useNavigate();
   return (
     <div className='flex justify-between items-center '>
@@ -11,7 +11,7 @@ function NavBar() {
       <img src={assets.logo} alt='' className='w-30 sm:w-32 lg:w-40 md:w-30 h-20'/>
       </Link>
        <div>
-          {user?
+          {state.user?
           <div className='flex gap-6 sm:gap-3 items-center'>
              <button
               onClick={()=>navigate('/buycredit')} className='flex gap-2 items-center bg-blue-100 text-black
@@ -38,7 +38,7 @@ function NavBar() {
               <p className='text-black font-semibold text-[20px] cursor-pointer'
                 onClick={()=>navigate('/buycredit')}> pricing</p>
               <button className='cursor-pointer rounded-lg bg-blue-500 text-white font-semibold px-5 m-2 shadow-2xl'
-              onClick={()=>setShowLogin(true)} >Login</button>
+              onClick={()=>actions.setShowLogin(true)} >Login</button>
             </div>}
        </div>
     </div>
